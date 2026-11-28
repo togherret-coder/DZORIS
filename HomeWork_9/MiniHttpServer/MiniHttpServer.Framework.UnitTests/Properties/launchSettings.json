@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "MiniHttpServer.Framework.UnitTests": {
+      "commandName": "Project",
+      "debugEngines": "native"
+    },
+    "Профиль 1": {
+      "commandName": "Project"
+    }
+  }
+}

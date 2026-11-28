@@ -1,0 +1,6 @@
+{
+  "Port": 8888,
+  "Path": "connection",
+  "PublicDirectoryPath": "static",
+  "ConnectionString": "Server=localhost;Database=OrisDb;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;"
+}
