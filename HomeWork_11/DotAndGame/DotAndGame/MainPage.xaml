@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DotAndGame.MainPage" BackgroundColor="#F1F4FA">
+    <Grid Padding="24" MaximumWidthRequest="780">
+        <Border x:Name="Login" BackgroundColor="White" Stroke="#DCE2EF"
+                StrokeShape="RoundRectangle 22" Padding="28" VerticalOptions="Center"
+                MaximumWidthRequest="420">
+            <VerticalStackLayout Spacing="16">
+                <Label Text="●  ТОЧКА" TextColor="#5145CD" FontSize="15" FontAttributes="Bold"/>
+                <Label Text="Вход в общий чат" FontSize="26" FontAttributes="Bold" TextColor="#16213A"/>
+                <Entry x:Name="NameBox" Placeholder="Ваше имя" MaxLength="32"
+                       AutomationId="NameBox" ReturnType="Go" Completed="Connect"/>
+                <Button x:Name="Join" Text="Подключиться" Clicked="Connect" CornerRadius="12"
+                        BackgroundColor="#5145CD" TextColor="White"/>
+                <Label x:Name="Status" Text="Сервер  127.0.0.1  ·  8888" TextColor="#576782"/>
+            </VerticalStackLayout>
+        </Border>
+        <Grid x:Name="Chat" IsVisible="False" RowDefinitions="Auto,*,Auto" RowSpacing="18">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout>
+                    <Label Text="Общий чат" TextColor="#16213A" FontSize="24" FontAttributes="Bold"/>
+                    <Label x:Name="Identity" TextColor="#14765F" LineBreakMode="TailTruncation"/>
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Выйти" Clicked="Leave" BackgroundColor="#E2E6F3" TextColor="#344269"/>
+            </Grid>
+            <CollectionView Grid.Row="1" x:Name="History" SelectionMode="None" ItemsUpdatingScrollMode="KeepLastItemInView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Border BackgroundColor="White" Stroke="#DFE5F1" StrokeShape="RoundRectangle 12"
+                                Margin="0,3" Padding="14,10">
+                            <Label Text="{Binding .}" TextColor="#16213A" FontSize="16" LineBreakMode="CharacterWrap"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Entry x:Name="Draft" Placeholder="Сообщение" MaxLength="2000" ReturnType="Send" Completed="Send"/>
+                <Button x:Name="Submit" Grid.Column="1" Text="Отправить" Clicked="Send"
+                        BackgroundColor="#5145CD" TextColor="White" CornerRadius="12"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
