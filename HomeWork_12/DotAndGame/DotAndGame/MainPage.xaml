@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:DotAndGame"
+             x:Class="DotAndGame.MainPage" BackgroundColor="#EFF4F6">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#132E42"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="BackgroundColor" Value="#006F69"/>
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+    </ContentPage.Resources>
+    <Grid Padding="24">
+        <Border x:Name="Login" Stroke="#D7E3E7" StrokeShape="RoundRectangle 20" BackgroundColor="White"
+                Padding="32" WidthRequest="380" HorizontalOptions="Center" VerticalOptions="Center">
+            <VerticalStackLayout Spacing="16">
+                <HorizontalStackLayout Spacing="6">
+                    <BoxView Color="#007F79" WidthRequest="16" HeightRequest="16" CornerRadius="8"/>
+                    <BoxView Color="#E05436" WidthRequest="16" HeightRequest="16" CornerRadius="8"/>
+                    <BoxView Color="#6351CF" WidthRequest="16" HeightRequest="16" CornerRadius="8"/>
+                </HorizontalStackLayout>
+                <Label Text="Точка" FontSize="34" FontAttributes="Bold"/>
+                <Label Text="Введите имя, чтобы присоединиться к игре."/>
+                <Entry x:Name="NameBox" MaxLength="32" Placeholder="Имя игрока" ReturnType="Go" Completed="Connect"/>
+                <Button x:Name="Join" Text="Подключиться" Clicked="Connect"/>
+                <Label x:Name="Status" Text="Локальный сервер · 127.0.0.1:8888" TextColor="#50687A" FontSize="13"/>
+            </VerticalStackLayout>
+        </Border>
+        <Grid x:Name="Game" IsVisible="False" RowDefinitions="Auto,*,Auto" ColumnDefinitions="2*,*" ColumnSpacing="16" RowSpacing="14">
+            <HorizontalStackLayout Spacing="10">
+                <BoxView Color="#007F79" WidthRequest="18" HeightRequest="18" CornerRadius="9" VerticalOptions="Center"/>
+                <Label Text="Точка" FontAttributes="Bold" FontSize="28" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <Button Grid.Column="1" HorizontalOptions="End" Text="Выйти" Clicked="Leave"/>
+            <Border Grid.Row="1" Stroke="#D5E1E6" BackgroundColor="White" StrokeShape="RoundRectangle 14">
+                <GraphicsView x:Name="Field" StartInteraction="PlacePoint" SemanticProperties.Description="Игровое поле"/>
+            </Border>
+            <Border Grid.Column="1" Grid.Row="1" Stroke="#D5E1E6" BackgroundColor="White" StrokeShape="RoundRectangle 14" Padding="16">
+                <Grid RowDefinitions="Auto,*" RowSpacing="14">
+                    <Label x:Name="RosterTitle" FontAttributes="Bold" FontSize="19"/>
+                    <ScrollView Grid.Row="1"><VerticalStackLayout x:Name="Roster" Spacing="16"/></ScrollView>
+                </Grid>
+            </Border>
+            <Label Grid.Row="2" Text="Нажмите на поле, чтобы поставить точку." TextColor="#50687A" FontSize="14"/>
+            <Label Grid.Row="2" Grid.Column="1" x:Name="Counter" FontAttributes="Bold"/>
+        </Grid>
+    </Grid>
+</ContentPage>
+
+
