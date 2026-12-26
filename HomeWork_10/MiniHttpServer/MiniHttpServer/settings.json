@@ -1,0 +1,6 @@
+{
+  "Port": 8888,
+  "Path": "",
+  "PublicDirectoryPath": "static",
+  "ConnectionString": "Server=(localdb)\\MSSQLLocalDB;Database=OrisDb;Integrated Security=true;TrustServerCertificate=true"
+}
